@@ -18,7 +18,7 @@ https://github.com/omicverse/omicverse
 
 这个 skill 只保留任务路由所需的最小规则面：`SKILL.md` 定义硬性行为规则，`task_router.yaml` 则按 OmicVerse 主要公开领域提供紧凑的 OmicVerse-first 路由。
 
-边界是严格的。如果某个工作流不能保持在公开 OmicVerse 路由上，skill 应该明确说明这一点，而不是悄悄切换到 `scanpy`、`scvelo`、`cellrank`、`liana`、`cellphonedb` 或其他替代库。
+边界是严格的。如果某个步骤不能保持在公开 OmicVerse 路由上，skill 应该指出具体不支持的是哪个任务，并在 `$use-omicverse` 模式下拒绝完成该任务。用户可以先用其他库完成这个步骤，再回到这个 skill 继续处理 OmicVerse 能覆盖的部分。
 
 ## 如何使用
 
@@ -32,6 +32,17 @@ git clone https://github.com/LeonYiFan/use-omicverse.git ~/.codex/skills/use-omi
 ```
 
 对于其他 AI 工具，可以把这个仓库放到该工具用于加载自定义 skills、记忆、项目规则或上下文文件的位置。请确保 `SKILL.md` 和 `task_router.yaml` 位于同一个文件夹中。
+
+使用这个 skill 不要求把 OmicVerse 源码仓库克隆到本地。这个 skill 只要求 AI 工具能够读取 `SKILL.md` 和 `task_router.yaml`；真正运行生成代码的 Python 环境需要已经可以 `import omicverse as ov`。
+
+不过，为了让支持本地源码检索的 AI 工具获得更好的上下文，建议同时把 OmicVerse 本体源码保存在本地：
+
+```bash
+mkdir -p ~/src
+git clone https://github.com/omicverse/omicverse.git ~/src/omicverse
+```
+
+默认情况下，生成的脚本和 notebook 应该使用名为 `omicverse` 的 Python 环境，以及同名的 Jupyter kernel。除非用户明确指定其他环境或 kernel，否则都按 `omicverse` 处理。
 
 示例：
 

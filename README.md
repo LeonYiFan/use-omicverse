@@ -18,7 +18,7 @@ This repository is not an installation guide, environment guide, dependency debu
 
 The skill contains only the rule surface needed to route work: `SKILL.md` defines the hard behavior, and `task_router.yaml` lists compact OmicVerse-first routes across the main public domains.
 
-The boundary is strict. If a workflow cannot be kept on a public OmicVerse route, the skill should say that clearly instead of silently switching to `scanpy`, `scvelo`, `cellrank`, `liana`, `cellphonedb`, or another substitute.
+The boundary is strict. If a requested step cannot be kept on a public OmicVerse route, the skill should name the specific unsupported task, refuse to complete that task under `$use-omicverse`, and ask the user to handle that step with another library before returning to this skill.
 
 ## How To Use
 
@@ -32,6 +32,17 @@ git clone https://github.com/LeonYiFan/use-omicverse.git ~/.codex/skills/use-omi
 ```
 
 For other AI tools, place this repository wherever that tool loads custom skills, memories, project rules, or context files from. Keep `SKILL.md` and `task_router.yaml` in the same folder.
+
+You do not need to clone the OmicVerse source repository to use this skill. The skill only needs the AI tool to read `SKILL.md` and `task_router.yaml`; the Python environment that runs generated analysis code should already provide `import omicverse as ov`.
+
+For best results, especially when your AI tool can inspect local source code, it is recommended to also keep the OmicVerse source repository locally:
+
+```bash
+mkdir -p ~/src
+git clone https://github.com/omicverse/omicverse.git ~/src/omicverse
+```
+
+By default, generated scripts and notebooks should target a Python environment named `omicverse` and a Jupyter kernel with the same name. If the user specifies another environment or kernel, use the one the user provided.
 
 Examples:
 

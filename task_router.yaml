@@ -16,7 +16,7 @@ forbidden_direct_fallbacks:
   - private_omicverse_symbol
   - notebook_only_route
 
-fallback_rule: If a requested workflow has no public OmicVerse route, explain that it cannot remain pure OmicVerse and do not substitute another library.
+fallback_rule: If a requested workflow step has no public OmicVerse route, name the specific unsupported task, refuse to complete that task under $use-omicverse, do not replace it with another library, and tell the user to handle that step with another library before returning to this skill. If that step is required for the rest of the workflow, stop instead of generating a misleading partial workflow.
 
 domains:
   io_and_datasets:
