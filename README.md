@@ -1,6 +1,8 @@
 # use-omicverse
 
-## Acknowledgements | 致谢
+English | [中文](./README.zh-CN.md)
+
+## Acknowledgements
 
 This project exists because OmicVerse is an exceptional omics toolkit. It combines broad workflow coverage, practical single-cell, bulk, spatial, microbiome, metabolomics, foundation-model, and automation support, and a coherent public `ov.*` API surface that is genuinely useful in day-to-day omics analysis. We are sincerely grateful to the OmicVerse authors, maintainers, and community for building and sharing such a powerful ecosystem.
 
