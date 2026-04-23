@@ -33,11 +33,19 @@ mkdir -p ~/.codex/skills
 git clone https://github.com/LeonYiFan/use-omicverse.git ~/.codex/skills/use-omicverse
 ```
 
-- **用于其他 AI 工具：** 可以把这个仓库放到该工具用于加载自定义 skills、记忆、项目规则或上下文文件的位置。请确保 `SKILL.md` 和 `task_router.yaml` 位于同一个文件夹中。
+- **在 Claude Code 中使用：** 可以把这个 skill 下载到 Claude Code 的本地 skills 目录。
 
-- **Claude Code 或其他终端编程助手：** 把这个仓库克隆到本地 skills 文件夹，例如 `~/ai-skills/use-omicverse`，然后告诉助手在调用 `$use-omicverse` 时读取 `SKILL.md` 和 `task_router.yaml`。
+```bash
+mkdir -p ~/.claude/skills
+git clone https://github.com/LeonYiFan/use-omicverse.git ~/.claude/skills/use-omicverse
+```
 
-- **Cursor、Windsurf 或其他 IDE 助手：** 把这个仓库克隆到项目中，或者放到共享规则文件夹中，再从工具的项目规则里引用 `SKILL.md` 和 `task_router.yaml`。
+- **在 Cursor 中使用：** 可以把这个 skill 下载到 Cursor 的本地 skills 目录。
+
+```bash
+mkdir -p ~/.cursor/skills
+git clone https://github.com/LeonYiFan/use-omicverse.git ~/.cursor/skills/use-omicverse
+```
 
 - **没有 skill 系统的对话式助手：** 把 `SKILL.md` 和 `task_router.yaml` 作为上下文粘贴或上传，然后用 `$use-omicverse` 开始请求。
 

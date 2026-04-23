@@ -33,11 +33,19 @@ mkdir -p ~/.codex/skills
 git clone https://github.com/LeonYiFan/use-omicverse.git ~/.codex/skills/use-omicverse
 ```
 
-- **Use with other AI tools:** Place this repository wherever that tool loads custom skills, memories, project rules, or context files from. Keep `SKILL.md` and `task_router.yaml` in the same folder.
+- **Use with Claude Code:** Download this skill into the local Claude Code skills directory.
 
-- **Claude Code or other terminal coding agents:** Clone this repository into a local skills folder such as `~/ai-skills/use-omicverse`, then tell the agent to read `SKILL.md` and `task_router.yaml` when `$use-omicverse` is invoked.
+```bash
+mkdir -p ~/.claude/skills
+git clone https://github.com/LeonYiFan/use-omicverse.git ~/.claude/skills/use-omicverse
+```
 
-- **Cursor, Windsurf, or other IDE agents:** Clone this repository into the project or a shared rules folder, then reference `SKILL.md` and `task_router.yaml` from the tool's project rules.
+- **Use with Cursor:** Download this skill into the local Cursor skills directory.
+
+```bash
+mkdir -p ~/.cursor/skills
+git clone https://github.com/LeonYiFan/use-omicverse.git ~/.cursor/skills/use-omicverse
+```
 
 - **Chat-based agents without a skill system:** Paste or attach `SKILL.md` and `task_router.yaml` as context, then start the request with `$use-omicverse`.
 
