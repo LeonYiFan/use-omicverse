@@ -22,36 +22,36 @@ https://github.com/omicverse/omicverse
 
 ## 如何使用
 
-这个 skill 只应显式调用。只有当用户直接写出 `$use-omicverse` 时，它才应该启动。
+- **显式调用：** 这个 skill 只应在用户直接写出 `$use-omicverse` 时启动。
 
-对于 Codex，可以把这个 skill 下载到本地 skills 目录：
+- **默认运行环境：** 默认情况下，生成的脚本和 notebook 应该使用名为 `omicverse` 的 Python 环境，以及同名的 Jupyter kernel。除非用户明确指定其他环境或 kernel，否则都按 `omicverse` 处理。
+
+- **在 Codex 中安装：** 可以把这个 skill 下载到本地 Codex skills 目录。
 
 ```bash
 mkdir -p ~/.codex/skills
 git clone https://github.com/LeonYiFan/use-omicverse.git ~/.codex/skills/use-omicverse
 ```
 
-对于其他 AI 工具，可以把这个仓库放到该工具用于加载自定义 skills、记忆、项目规则或上下文文件的位置。请确保 `SKILL.md` 和 `task_router.yaml` 位于同一个文件夹中。
+- **用于其他 AI 工具：** 可以把这个仓库放到该工具用于加载自定义 skills、记忆、项目规则或上下文文件的位置。请确保 `SKILL.md` 和 `task_router.yaml` 位于同一个文件夹中。
 
-使用这个 skill 不要求把 OmicVerse 源码仓库克隆到本地。这个 skill 只要求 AI 工具能够读取 `SKILL.md` 和 `task_router.yaml`；真正运行生成代码的 Python 环境需要已经可以 `import omicverse as ov`。
+- **Claude Code 或其他终端编程助手：** 把这个仓库克隆到本地 skills 文件夹，例如 `~/ai-skills/use-omicverse`，然后告诉助手在调用 `$use-omicverse` 时读取 `SKILL.md` 和 `task_router.yaml`。
 
-不过，为了让支持本地源码检索的 AI 工具获得更好的上下文，建议同时把 OmicVerse 本体源码保存在本地：
+- **Cursor、Windsurf 或其他 IDE 助手：** 把这个仓库克隆到项目中，或者放到共享规则文件夹中，再从工具的项目规则里引用 `SKILL.md` 和 `task_router.yaml`。
+
+- **没有 skill 系统的对话式助手：** 把 `SKILL.md` 和 `task_router.yaml` 作为上下文粘贴或上传，然后用 `$use-omicverse` 开始请求。
+
+- **OmicVerse 源码仓库：** 使用这个 skill 不要求把 OmicVerse 源码仓库克隆到本地。这个 skill 只要求 AI 工具能够读取 `SKILL.md` 和 `task_router.yaml`；真正运行生成代码的 Python 环境需要已经可以 `import omicverse as ov`。
+
+- **推荐保留本地 OmicVerse 源码：** 为了让支持本地源码检索的 AI 工具获得更好的上下文，建议同时把 OmicVerse 本体源码保存在本地。
 
 ```bash
 mkdir -p ~/src
 git clone https://github.com/omicverse/omicverse.git ~/src/omicverse
 ```
 
-默认情况下，生成的脚本和 notebook 应该使用名为 `omicverse` 的 Python 环境，以及同名的 Jupyter kernel。除非用户明确指定其他环境或 kernel，否则都按 `omicverse` 处理。
+- **示例 prompt：**
 
-示例：
-
-- Claude Code 或其他终端编程助手：把这个仓库克隆到本地 skills 文件夹，例如 `~/ai-skills/use-omicverse`，然后告诉助手在调用 `$use-omicverse` 时读取 `SKILL.md` 和 `task_router.yaml`。
-- Cursor、Windsurf 或其他 IDE 助手：把这个仓库克隆到项目中，或者放到共享规则文件夹中，再从工具的项目规则里引用 `SKILL.md` 和 `task_router.yaml`。
-- 没有 skill 系统的对话式助手：把 `SKILL.md` 和 `task_router.yaml` 作为上下文粘贴或上传，然后用 `$use-omicverse` 开始请求。
-
-示例 prompt：
-
-- `$use-omicverse write a single-cell QC, preprocessing, clustering, and marker workflow for my AnnData object.`
-- `$use-omicverse convert this scanpy-style workflow into OmicVerse-first code without silent fallback.`
-- `$use-omicverse tell me whether this requested workflow can stay on public OmicVerse APIs.`
+  - `$use-omicverse write a single-cell QC, preprocessing, clustering, and marker workflow for my AnnData object.`
+  - `$use-omicverse convert this scanpy-style workflow into OmicVerse-first code without silent fallback.`
+  - `$use-omicverse tell me whether this requested workflow can stay on public OmicVerse APIs.`
