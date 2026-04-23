@@ -1,0 +1,298 @@
+router_version: slim-v1
+policy: omicverse_first_no_silent_fallback
+
+default_import: import omicverse as ov
+
+forbidden_direct_fallbacks:
+  - scanpy
+  - scvelo
+  - cellrank
+  - liana
+  - cellphonedb
+  - squidpy
+  - tangram
+  - pyscenic
+  - provider_sdk
+  - private_omicverse_symbol
+  - notebook_only_route
+
+fallback_rule: If a requested workflow has no public OmicVerse route, explain that it cannot remain pure OmicVerse and do not substitute another library.
+
+domains:
+  io_and_datasets:
+    intent: Load common omics inputs and example data through OmicVerse.
+    routes:
+      - task: read_single_cell
+        use:
+          - ov.io.read_h5ad
+          - ov.io.read_10x_h5
+          - ov.io.read_10x_mtx
+      - task: read_spatial
+        use:
+          - ov.io.read_visium_hd
+          - ov.io.read_xenium
+          - ov.io.read_nanostring
+      - task: load_reference_data
+        use:
+          - ov.datasets
+
+  preprocessing:
+    intent: Prepare AnnData objects with OmicVerse preprocessing.
+    routes:
+      - task: qc_filter_normalize
+        use:
+          - ov.pp.qc
+          - ov.pp.filter_cells
+          - ov.pp.filter_genes
+          - ov.pp.preprocess
+      - task: dimensionality_graph_clustering
+        use:
+          - ov.pp.pca
+          - ov.pp.neighbors
+          - ov.pp.umap
+          - ov.pp.tsne
+          - ov.pp.mde
+          - ov.pp.leiden
+          - ov.pp.louvain
+      - task: doublet_and_gpu_utilities
+        use:
+          - ov.pp.scrublet
+          - ov.pp.anndata_to_GPU
+          - ov.pp.anndata_to_CPU
+
+  single_cell:
+    intent: Analyze single-cell data through public OmicVerse single-cell APIs.
+    routes:
+      - task: markers_and_annotation
+        use:
+          - ov.single.find_markers
+          - ov.single.get_markers
+          - ov.single.Annotation
+          - ov.single.AnnotationRef
+          - ov.single.pySCSA
+          - ov.single.get_celltype_marker
+      - task: trajectory_fate_velocity
+        use:
+          - ov.single.TrajInfer
+          - ov.single.Monocle
+          - ov.single.Fate
+          - ov.single.Velo
+      - task: communication_grn_metacells
+        use:
+          - ov.single.run_cellphonedb_v5
+          - ov.single.run_liana
+          - ov.single.SCENIC
+          - ov.single.MetaCell
+      - task: functional_and_condition_analysis
+        use:
+          - ov.single.aucell
+          - ov.single.pathway_enrichment
+          - ov.single.DEG
+          - ov.single.DCT
+
+  single_cell_multiomics_atac:
+    intent: Route single-cell multiomics and ATAC-like tasks through OmicVerse single-cell exports.
+    routes:
+      - task: mofa_glue_and_representation
+        use:
+          - ov.single.pyMOFA
+          - ov.single.GLUE_pair
+          - ov.single.pySIMBA
+          - ov.single.pyTOSICA
+      - task: atac_helpers
+        use:
+          - ov.single.atac_concat_get_index
+          - ov.single.atac_concat_inner
+          - ov.single.atac_concat_outer
+
+  plotting:
+    intent: Plot analysis outputs with OmicVerse plotting APIs.
+    routes:
+      - task: single_cell_plots
+        use:
+          - ov.pl.embedding
+          - ov.pl.dotplot
+          - ov.pl.violin
+          - ov.pl.marker_heatmap
+      - task: bulk_and_enrichment_plots
+        use:
+          - ov.pl.volcano
+          - ov.pl.boxplot
+          - ov.pl.venn
+      - task: spatial_and_communication_plots
+        use:
+          - ov.pl.spatial
+          - ov.pl.ccc_heatmap
+          - ov.pl.ccc_network_plot
+
+  bulk:
+    intent: Analyze bulk omics data with OmicVerse bulk APIs.
+    routes:
+      - task: differential_expression_and_enrichment
+        use:
+          - ov.bulk.pyDEG
+          - ov.bulk.geneset_enrichment
+          - ov.bulk.geneset_enrichment_GSEA
+      - task: network_and_coexpression
+        use:
+          - ov.bulk.pyWGCNA
+          - ov.bulk.pyPPI
+          - ov.bulk.string_interaction
+      - task: cohort_batch_and_deconvolution
+        use:
+          - ov.bulk.pyTCGA
+          - ov.bulk.batch_correction
+          - ov.bulk.Deconvolution
+
+  bulk2single:
+    intent: Bridge bulk, single-cell, and spatial representations through OmicVerse.
+    routes:
+      - task: bulk_to_single
+        use:
+          - ov.bulk2single.Bulk2Single
+          - ov.bulk2single.bulk2single_plot_cellprop
+          - ov.bulk2single.bulk2single_plot_correlation
+      - task: single_to_spatial_and_trajectory
+        use:
+          - ov.bulk2single.Single2Spatial
+          - ov.bulk2single.BulkTrajBlend
+      - task: semi_profile
+        use:
+          - ov.bulk2single.scSemiProfiler
+
+  spatial:
+    intent: Analyze spatial transcriptomics through public OmicVerse spatial APIs.
+    routes:
+      - task: spatial_domains_and_clustering
+        use:
+          - ov.space.pySTAGATE
+          - ov.space.clusters
+          - ov.space.merge_cluster
+          - ov.space.CAST
+          - ov.space.cellcharter
+      - task: spatial_variation_and_alignment
+        use:
+          - ov.space.svg
+          - ov.space.spatial_neighbors
+          - ov.space.moranI
+          - ov.space.pySTAligner
+          - ov.space.pySpaceFlow
+      - task: spatial_mapping_and_deconvolution
+        use:
+          - ov.space.Tangram
+          - ov.space.CellMap
+          - ov.space.CellLoc
+          - ov.space.Deconvolution
+          - ov.space.GASTON
+
+  alignment:
+    intent: Run sequencing preprocessing, alignment, counting, and amplicon workflows through OmicVerse.
+    routes:
+      - task: sra_fastq_qc_alignment_counting
+        use:
+          - ov.alignment.prefetch
+          - ov.alignment.fqdump
+          - ov.alignment.fastp
+          - ov.alignment.STAR
+          - ov.alignment.featureCount
+          - ov.alignment.bulk_rnaseq_pipeline
+      - task: kallisto_bustools
+        use:
+          - ov.alignment.ref
+          - ov.alignment.single
+          - ov.alignment.count
+      - task: amplicon_phylogeny
+        use:
+          - ov.alignment.amplicon_16s_pipeline
+          - ov.alignment.dada2_pipeline
+          - ov.alignment.mafft
+          - ov.alignment.fasttree
+          - ov.alignment.build_phylogeny
+
+  microbiome:
+    intent: Analyze microbiome and amplicon AnnData outputs with OmicVerse.
+    routes:
+      - task: diversity_and_ordination
+        use:
+          - ov.micro.Alpha
+          - ov.micro.Beta
+          - ov.micro.Ordinate
+      - task: prevalence_taxa_and_composition
+        use:
+          - ov.micro.rarefy
+          - ov.micro.filter_by_prevalence
+          - ov.micro.collapse_taxa
+          - ov.micro.clr
+          - ov.micro.ilr
+      - task: differential_and_pairing
+        use:
+          - ov.micro.DA
+          - ov.micro.paired_spearman
+          - ov.micro.paired_cca
+          - ov.micro.MMvec
+
+  metabolomics:
+    intent: Analyze metabolomics and lipidomics data through OmicVerse metabol APIs.
+    routes:
+      - task: metabolomics_io_qc_preprocess
+        use:
+          - ov.metabol.read_wide
+          - ov.metabol.read_lcms
+          - ov.metabol.sample_qc
+          - ov.metabol.normalize
+          - ov.metabol.transform
+      - task: statistics_and_biomarkers
+        use:
+          - ov.metabol.differential
+          - ov.metabol.anova
+          - ov.metabol.plsda
+          - ov.metabol.opls_da
+          - ov.metabol.biomarker_panel
+      - task: enrichment_lipidomics_integration
+        use:
+          - ov.metabol.msea_ora
+          - ov.metabol.msea_gsea
+          - ov.metabol.annotate_lipids
+          - ov.metabol.run_mofa
+
+  foundation_models_and_llm:
+    intent: Use OmicVerse model registries and public model interfaces without direct provider or checkpoint plumbing.
+    routes:
+      - task: foundation_model_registry
+        use:
+          - ov.fm.list_models
+          - ov.fm.describe_model
+          - ov.fm.profile_data
+          - ov.fm.select_model
+      - task: foundation_model_execution
+        use:
+          - ov.fm.preprocess_validate
+          - ov.fm.run
+          - ov.fm.interpret_results
+      - task: single_cell_llm_manager
+        use:
+          - ov.llm.SCLLMManager
+          - ov.llm.ModelFactory
+          - ov.llm.ResearchManager
+        note: Keep direct model, provider, and checkpoint handling out of generated code unless OmicVerse exposes it through ov.*.
+
+  mcp_agent_and_reports:
+    intent: Use OmicVerse public automation, reporting, registry, and MCP surfaces when the user asks for them.
+    routes:
+      - task: mcp_server
+        use:
+          - ov.mcp.build_default_manifest
+          - ov.mcp.build_mcp_server
+          - ov.mcp.get_manifest
+      - task: reporting_and_provenance
+        use:
+          - ov.report.from_anndata
+          - ov.report.record_step
+          - ov.report.get_provenance
+      - task: registry_and_agent_meta
+        use:
+          - ov.find_function
+          - ov.recommend_function
+          - ov.Agent
+          - ov.agent.seeker
+        note: Use these only when the user asks for OmicVerse meta-tooling, not as a hidden replacement for direct analysis code.
